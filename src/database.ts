@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import { UsuarioModel, IUsuario } from './models/usuarioModel.js';
 import { OfertaModel, IOferta } from './models/ofertaModel.js';
 import { SolicitudModel, ISolicitud } from './models/solicitudModel.js';
+import { Resena, IResena } from './models/resenaModel.js';
 import { config, logger } from './config.js';
 
 export async function setupDatabase(): Promise<void> {
@@ -21,6 +22,7 @@ export async function seedingDatabase(): Promise<void> {
         await UsuarioModel.deleteMany({});
         await OfertaModel.deleteMany({});
         await SolicitudModel.deleteMany({});
+        await Resena.deleteMany({});
 
         logger.info('Seeding initial data...');
 
@@ -103,6 +105,52 @@ export async function seedingDatabase(): Promise<void> {
 
         const createdSolicitudes = await SolicitudModel.insertMany(solicitudesData);
         logger.info('Database ready: %d requests created.', createdSolicitudes.length);
+
+        const resenasData: Partial<IResena>[] = [
+            {
+                autorResena: createdUsers[2]._id,
+                associatedOferta: createdOfertas[0]._id,
+                message: 'Excellent professional communication.',
+                qualityAttributes: [
+                    { label: 'Communication', value: 5 },
+                    { label: 'Professionalism', value: 5 },
+                    { label: 'Collaboration', value: 4 }
+                ]
+            },
+            {
+                autorResena: createdUsers[1]._id,
+                associatedOferta: createdOfertas[0]._id,
+                message: 'Transparent and fast process.',
+                qualityAttributes: [
+                    { label: 'Communication', value: 4 },
+                    { label: 'Professionalism', value: 5 },
+                    { label: 'Collaboration', value: 5 }
+                ]
+            },
+            {
+                autorResena: createdUsers[0]._id,
+                associatedOferta: createdOfertas[1]._id,
+                message: 'Very professional, highly recommended.',
+                qualityAttributes: [
+                    { label: 'Communication', value: 5 },
+                    { label: 'Professionalism', value: 4 },
+                    { label: 'Collaboration', value: 4 }
+                ]
+            },
+            {
+                autorResena: createdUsers[2]._id,
+                associatedOferta: createdOfertas[1]._id,
+                message: 'Good response time, but some details were missing.',
+                qualityAttributes: [
+                    { label: 'Communication', value: 3 },
+                    { label: 'Professionalism', value: 4 },
+                    { label: 'Collaboration', value: 3 }
+                ]
+            }
+        ];
+
+        const createdResenas = await Resena.insertMany(resenasData);
+        logger.info('Database ready: %d reviews created.', createdResenas.length);
 
     } catch (err) {
         logger.error(err, 'Seeding failed');

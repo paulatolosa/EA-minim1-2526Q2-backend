@@ -4,6 +4,7 @@ import { apiPort } from './config.js';
 import usuarioRoutes from './routes/usuarioRoutes.js';
 import ofertaRoutes from './routes/ofertaRoutes.js';
 import solicitudRoutes from './routes/solicitudRoutes.js';
+import resenaRoutes from './routes/resenaRouter.js';
 import { httpLogger } from './middlewares/loggerMiddleware.js';
 import swaggerUi from 'swagger-ui-express';
 import { swaggerSpec } from './swagger.js';
@@ -48,6 +49,7 @@ app.get('/ping', (_req: Request, res: Response) => {
 app.use('/api/usuarios', usuarioRoutes);
 app.use('/api/ofertas', ofertaRoutes);
 app.use('/api/solicitudes', solicitudRoutes);
+app.use('/api/resenas', resenaRoutes);
 
 /**
  * 📖 API DOCUMENTATION (SWAGGER)
